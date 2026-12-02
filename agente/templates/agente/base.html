@@ -1,0 +1,38 @@
+{% load static %}<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#7d2e46">
+  <meta name="description" content="{{ cfg.nombre_tienda }}: calzado y vestuario femenino para el invierno de Temuco. Revisa stock y reserva tu talla 24/7.">
+  <title>{% block titulo %}{{ cfg.nombre_tienda }} · Calzado y vestuario en Temuco{% endblock %}</title>
+  <link rel="icon" href="{% static 'agente/img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'agente/css/estilos.css' %}">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera">
+    <div class="contenedor cabecera__fila">
+      <a href="{% url 'agente:landing' %}" class="logo" aria-label="{{ cfg.nombre_tienda }}, inicio">
+        <svg class="logo__icono" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="21" rx="7" ry="6"/><circle cx="7" cy="12" r="3"/><circle cx="12.5" cy="7" r="3"/><circle cx="19.5" cy="7" r="3"/><circle cx="25" cy="12" r="3"/></svg>
+        <span>{{ cfg.nombre_tienda }}</span>
+      </a>
+      <nav class="menu" aria-label="Secciones">
+        <a href="{% url 'agente:landing' %}#catalogo">Catálogo</a>
+        <a href="{% url 'agente:landing' %}#reserva-express">Reserva</a>
+        <a href="{% url 'agente:landing' %}#ubicacion">Ubicación</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">{% block contenido %}{% endblock %}</main>
+
+  <footer class="pie">
+    <div class="contenedor pie__fila">
+      <p><strong>{{ cfg.nombre_tienda }}</strong> · {{ cfg.direccion }}</p>
+      <p><a href="{% url 'agente:privacidad' %}">Política de privacidad</a> · Asistente virtual de código abierto</p>
+    </div>
+  </footer>
+  {% block extra %}{% endblock %}
+</body>
+</html>

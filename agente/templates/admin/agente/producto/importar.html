@@ -1,0 +1,44 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Inicio</a> &rsaquo;
+  <a href="{% url 'admin:agente_producto_changelist' %}">Productos</a> &rsaquo; Importar inventario
+</div>
+{% endblock %}
+{% block content %}
+<div id="content-main">
+  <p>Sube tu planilla de inventario. Cada fila es <strong>un producto en una talla</strong>.
+     Si el producto ya existe (mismo nombre) se actualiza su precio y el stock de esa talla.</p>
+  <table>
+    <thead><tr><th>nombre</th><th>categoria</th><th>precio</th><th>talla</th><th>stock</th><th>impermeable</th><th>descripcion</th></tr></thead>
+    <tbody><tr><td>Botines de cuero café</td><td>Botines</td><td>55000</td><td>38</td><td>3</td><td>si</td><td>(opcional)</td></tr></tbody>
+  </table>
+  <p>Planilla de ejemplo en el proyecto: <code>docs/inventario_ejemplo.xlsx</code> (o <code>.csv</code>).</p>
+
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="submit" class="default" value="Importar">
+  </form>
+
+  {% if resultado %}
+    <h2 style="margin-top:2em">Resultado</h2>
+    <ul>
+      <li><strong>{{ resultado.cargadas }}</strong> filas cargadas de {{ resultado.total }}</li>
+      <li><strong>{{ resultado.productos_nuevos }}</strong> productos nuevos</li>
+      <li><strong>{{ resultado.errores|length }}</strong> filas con error</li>
+    </ul>
+    {% if resultado.errores %}
+      <table>
+        <thead><tr><th>Fila del archivo</th><th>Error</th></tr></thead>
+        <tbody>
+        {% for fila, error in resultado.errores %}
+          <tr><td>{{ fila }}</td><td>{{ error }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  {% endif %}
+</div>
+{% endblock %}

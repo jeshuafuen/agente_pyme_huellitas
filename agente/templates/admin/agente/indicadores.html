@@ -1,0 +1,70 @@
+{% extends "admin/base_site.html" %}
+{% block extrastyle %}{{ block.super }}
+<style>
+  .kpis { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:12px; margin:1em 0 2em; }
+  .kpi { border:1px solid var(--hairline-color); border-radius:8px; padding:14px; background:var(--body-bg); }
+  .kpi .valor { font-size:1.9em; font-weight:700; color:var(--header-bg); }
+  .kpi .etiqueta { color:var(--body-quiet-color); }
+  .barra { background:#e8a3a3; height:14px; border-radius:7px; min-width:4px; }
+  .filtros { display:flex; gap:12px; align-items:end; flex-wrap:wrap; }
+  .filtros p { margin:0; }
+  .seccion { margin-top:2em; }
+  table.ind td, table.ind th { padding:6px 12px; }
+</style>
+{% endblock %}
+{% block breadcrumbs %}
+<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Inicio</a> &rsaquo; Indicadores del testeo</div>
+{% endblock %}
+{% block content %}
+<div id="content-main">
+  <form method="get" class="filtros">
+    {{ form.non_field_errors }}
+    <p><label>Desde<br>{{ form.desde }}</label></p>
+    <p><label>Hasta<br>{{ form.hasta }}</label></p>
+    <p><input type="submit" value="Filtrar" class="default"></p>
+    <p><a class="button" href="?">Todo el período</a></p>
+    <p><a class="button" href="?{{ query_csv }}{% if query_csv %}&amp;{% endif %}formato=csv">⬇ Exportar CSV</a></p>
+  </form>
+  <p style="color:var(--body-quiet-color)">Período: {{ d.desde|default:"inicio" }} → {{ d.hasta|default:"hoy" }}</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="valor">{{ d.porcentaje_reconocidas }}%</div><div class="etiqueta">intenciones reconocidas ({{ d.reconocidos }} de {{ d.mensajes_clienta }} mensajes)</div></div>
+    <div class="kpi"><div class="valor">{{ d.latencia_promedio_ms }} ms</div><div class="etiqueta">latencia promedio</div></div>
+    <div class="kpi"><div class="valor">{{ d.latencia_maxima_ms }} ms</div><div class="etiqueta">latencia máxima</div></div>
+    <div class="kpi"><div class="valor">{{ d.conversaciones }}</div><div class="etiqueta">conversaciones</div></div>
+    <div class="kpi"><div class="valor">{{ d.reservas.creadas }}</div><div class="etiqueta">reservas creadas</div></div>
+    <div class="kpi"><div class="valor">{{ d.handoffs_total }}</div><div class="etiqueta">handoffs (pendientes: {{ d.handoffs_pendientes }})</div></div>
+  </div>
+
+  <div class="seccion">
+    <h2>Reservas</h2>
+    <table class="ind">
+      <tr><th>Creadas</th><td>{{ d.reservas.creadas }}</td></tr>
+      <tr><th>Activas</th><td>{{ d.reservas.activas }}</td></tr>
+      <tr><th>Vencidas</th><td>{{ d.reservas.vencidas }}</td></tr>
+      <tr><th>Retiradas</th><td>{{ d.reservas.retiradas }}</td></tr>
+      <tr><th>Canceladas</th><td>{{ d.reservas.canceladas }}</td></tr>
+    </table>
+  </div>
+
+  <div class="seccion">
+    <h2>Handoffs por motivo</h2>
+    {% if d.por_motivo %}
+    <table class="ind" style="width:100%;max-width:640px">
+      {% for m in d.por_motivo %}
+      <tr><th style="width:40%">{{ m.motivo }}</th><td style="width:50%"><div class="barra" style="width:{{ m.porcentaje_barra }}%"></div></td><td>{{ m.n }}</td></tr>
+      {% endfor %}
+    </table>
+    {% else %}<p>Sin handoffs en el período.</p>{% endif %}
+  </div>
+
+  <div class="seccion">
+    <h2>Mensajes por intención detectada</h2>
+    {% if d.por_intencion %}
+    <table class="ind">
+      {% for i in d.por_intencion %}<tr><th>{{ i.intencion|default:"(sin dato)" }}</th><td>{{ i.n }}</td></tr>{% endfor %}
+    </table>
+    {% else %}<p>Sin mensajes en el período.</p>{% endif %}
+  </div>
+</div>
+{% endblock %}

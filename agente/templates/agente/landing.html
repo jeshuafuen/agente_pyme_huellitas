@@ -1,0 +1,106 @@
+{% extends "agente/base.html" %}
+{% load tienda %}
+{% block contenido %}
+<section class="hero">
+  <div class="contenedor hero__grid">
+    <div class="hero__texto">
+      <p class="hero__eyebrow">Temporada otoño–invierno · Temuco</p>
+      <h1>Calzado y vestuario para el invierno de Temuco</h1>
+      <p class="hero__bajada">Mira el stock y las tallas <strong>reales</strong>, reserva la tuya en segundos y retírala en tienda.
+        ¿Vitrineando de noche? Nuestro asistente te responde al instante, 24/7 🌙</p>
+      <div class="hero__acciones">
+        <a href="#catalogo" class="boton boton--primario">Ver catálogo</a>
+        <button type="button" class="boton boton--secundario" data-abrir-chat>Preguntar al asistente</button>
+      </div>
+      <ul class="hero__sellos">
+        <li>💧 Modelos impermeables</li>
+        <li>⏱️ Reserva por {{ cfg.horas_reserva }} horas</li>
+        <li>💬 Respuesta inmediata</li>
+      </ul>
+    </div>
+    <div class="hero__arte" aria-hidden="true">
+      <div class="gota g1"></div><div class="gota g2"></div><div class="gota g3"></div>
+      <div class="hero__tarjeta"><span>👢</span><small>Botines de cuero<br><b>Talla 38 disponible</b></small></div>
+      <div class="hero__tarjeta hero__tarjeta--2"><span>🧥</span><small>Parka acolchada<br><b>Reservada · RES-4821</b></small></div>
+    </div>
+  </div>
+</section>
+
+<section id="catalogo" class="seccion">
+  <div class="contenedor">
+    <h2 class="seccion__titulo">Catálogo destacado</h2>
+    <p class="seccion__bajada">Precios y tallas actualizados en tiempo real.</p>
+    <div class="catalogo">
+      {% for p in productos %}
+      {% with disponibles=p.tallas_disponibles %}
+      <article class="tarjeta">
+        <div class="tarjeta__ilustracion" aria-hidden="true">{{ p.categoria.emoji }}</div>
+        <div class="tarjeta__cuerpo">
+          <div class="tarjeta__badges">
+            <span class="badge badge--categoria">{{ p.categoria.nombre }}</span>
+            {% if p.impermeable %}<span class="badge badge--impermeable">💧 Impermeable</span>{% endif %}
+          </div>
+          <h3 class="tarjeta__nombre">{{ p.nombre }}</h3>
+          <p class="tarjeta__precio">{{ p.precio|clp }}</p>
+          {% if disponibles %}
+            <p class="tarjeta__tallas-label">Tallas disponibles</p>
+            <ul class="tallas" aria-label="Tallas disponibles">
+              {% for t in disponibles %}<li>{{ t }}</li>{% endfor %}
+            </ul>
+          {% else %}
+            <p class="agotado">Agotado por ahora</p>
+          {% endif %}
+          <button type="button" class="boton boton--primario boton--bloque"
+                  data-consulta="Hola, ¿tienen {{ p.nombre }}? Quiero consultar o reservar mi talla">
+            Consultar / reservar
+          </button>
+        </div>
+      </article>
+      {% endwith %}
+      {% empty %}
+      <p>Pronto publicaremos nuestro catálogo. Mientras tanto, pregúntale al asistente 💬</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="reserva-express" class="seccion seccion--suave">
+  <div class="contenedor">
+    <h2 class="seccion__titulo">Reserva Express en 3 pasos</h2>
+    <p class="seccion__bajada">Se acabó llegar a la tienda y no encontrar tu talla.</p>
+    <ol class="pasos">
+      <li class="paso"><span class="paso__num">1</span><h3>Pregunta</h3>
+        <p>Escríbele al asistente como le hablarías a una amiga: <em>“¿teni botines en 38?”</em>.</p></li>
+      <li class="paso"><span class="paso__num">2</span><h3>Reserva</h3>
+        <p>Te damos un código tipo <strong>RES-4821</strong> y te guardamos la talla por {{ cfg.horas_reserva }} horas de atención.</p></li>
+      <li class="paso"><span class="paso__num">3</span><h3>Retira</h3>
+        <p>Muestra el código en caja, pruébatela y llévatela. ¿Algún problema? Te conectamos con una persona.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="ubicacion" class="seccion">
+  <div class="contenedor ubicacion">
+    <div>
+      <h2 class="seccion__titulo">Visítanos</h2>
+      <p class="ubicacion__dato">📍 <strong>{{ cfg.direccion }}</strong>{% if cfg.referencia %}<br><span class="suave">{{ cfg.referencia }}</span>{% endif %}</p>
+      <p class="ubicacion__dato">🕙 {{ cfg.horario_texto }}</p>
+      <p class="estado {% if abierta %}estado--abierta{% else %}estado--cerrada{% endif %}">
+        {% if abierta %}● Abierto ahora{% else %}● Cerrado ahora · el asistente sigue atendiendo 24/7{% endif %}
+      </p>
+      <a class="boton boton--secundario" target="_blank" rel="noopener"
+         href="https://www.google.com/maps/search/?api=1&amp;query={{ cfg.direccion|urlencode }}">Cómo llegar</a>
+    </div>
+    <div class="ubicacion__mapa" aria-hidden="true">
+      <svg viewBox="0 0 300 200"><rect width="300" height="200" rx="18" fill="#f3e7dc"/>
+        <path d="M0 140 L300 90" stroke="#fff" stroke-width="16"/><path d="M110 0 L150 200" stroke="#fff" stroke-width="12"/>
+        <path d="M0 40 L300 60" stroke="#fff" stroke-width="8"/><circle cx="135" cy="115" r="14" fill="#7d2e46"/>
+        <circle cx="135" cy="115" r="5" fill="#fff"/></svg>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra %}
+{% include "agente/chat_widget.html" %}
+{% endblock %}

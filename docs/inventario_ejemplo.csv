@@ -1,0 +1,11 @@
+nombre;categoria;precio;talla;stock;impermeable;descripcion
+Botines de cuero café;Botines;55000;36;2;si;Cuero tratado resistente al agua
+Botines de cuero café;Botines;55000;37;3;si;
+Botines de cuero café;Botines;55000;38;2;si;
+Bota de lluvia clásica;Botas de lluvia;24990;37;5;si;Caucho natural, caña alta
+Bota de lluvia clásica;Botas de lluvia;24990;38;4;si;
+Parka acolchada negra;Parkas;54990;M;4;si;Relleno térmico y capucha desmontable
+Parka acolchada negra;Parkas;54990;L;3;si;
+Chaleco de lana chilota;Chalecos;34990;M;3;no;Tejido a mano en lana de Chiloé
+Pantufla de chiporro;Pantuflas;15990;37;6;no;Nuevo producto: se crea al importar
+Pantufla de chiporro;Pantuflas;15990;38;4;no;

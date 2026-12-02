@@ -1,0 +1,9 @@
+Django~=6.1
+psycopg[binary]
+# Coincidencia difusa (open source, MIT) para errores de tipeo
+rapidfuzz>=3.9
+# Importador de inventario desde Excel/CSV
+pandas>=2.2
+openpyxl>=3.1
+# Zonas horarias (America/Santiago) dentro del contenedor slim
+tzdata

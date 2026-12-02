@@ -1,0 +1,37 @@
+{% extends "agente/base.html" %}
+{% block titulo %}Política de privacidad · {{ cfg.nombre_tienda }}{% endblock %}
+{% block contenido %}
+<section class="seccion">
+  <div class="contenedor legal">
+    <h1>Política de privacidad</h1>
+    <p class="suave">Aplicable al asistente virtual y a la Reserva Express de {{ cfg.nombre_tienda }}, conforme a la Ley N° 21.719 sobre protección de datos personales.</p>
+
+    <h2>¿Qué datos usamos?</h2>
+    <p>Solo los <strong>mínimos</strong> para atenderte:</p>
+    <ul>
+      <li>Los mensajes que escribes en el chat (por ejemplo, el producto y la talla que buscas).</li>
+      <li>El código de tu reserva, si haces una.</li>
+      <li>Tu teléfono, <strong>solo si tú decides dejarlo</strong> para avisarte cuando llegue una talla.</li>
+    </ul>
+    <p>No te pedimos nombre, RUT, correo ni datos de pago en el chat.</p>
+
+    <h2>¿Para qué?</h2>
+    <p>Exclusivamente para responder tu consulta, gestionar tu reserva y, si lo pides, avisarte cuando llegue stock.
+      No vendemos ni compartimos tus datos con terceros, ni los usamos para publicidad.</p>
+
+    <h2>¿Cuánto tiempo los guardamos?</h2>
+    <p>Las conversaciones y los teléfonos se <strong>borran a los {{ cfg.dias_borrar_datos }} días</strong>.
+      Solo conservamos estadísticas anónimas (por ejemplo, cuántas reservas hubo) para mejorar el servicio.</p>
+
+    <h2>Hablar con una persona</h2>
+    <p>Si el asistente te deriva a WhatsApp, el mensaje se abre en tu propia aplicación y tú decides si enviarlo.
+      Esa conversación queda sujeta a las condiciones de WhatsApp.</p>
+
+    <h2>Tus derechos</h2>
+    <p>Puedes pedir acceso, rectificación, supresión u oposición al uso de tus datos en la tienda ({{ cfg.direccion }})
+      o escribiéndole al asistente “hablar con la tienda”.</p>
+
+    <p><a class="boton boton--secundario" href="{% url 'agente:landing' %}">← Volver a la tienda</a></p>
+  </div>
+</section>
+{% endblock %}
